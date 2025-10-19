@@ -1,0 +1,116 @@
+<robot name="iiwa+_robot">
+  <link name="base_link">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+       <box size="0.01 0.01 0.01"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="head">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/head.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link1">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_1.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link2">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_2.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link3">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_3.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link4">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_4.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link5">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_5.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link6">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_6.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <link name="link7">
+   <visual>
+      <origin xyz = "0 0 0" rpy = "0 0 0"/>
+      <geometry>
+        <mesh filename="package://iiwa_description/meshes/link_7.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+   </visual>   
+  </link> 
+  <joint name="base_link_to_head" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="head"/>
+  </joint>
+  <joint name="head_to_link1" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link1"/>
+  </joint>
+  <joint name="link1_to_link2" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link2"/>
+  </joint>
+  <joint name="link2_to_link3" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link3"/>
+  </joint>
+  <joint name="link3_to_link4" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link4"/>
+  </joint>
+  <joint name="link4_to_link5" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link5"/>
+  </joint>
+  <joint name="link5_to_link6" type="revolute">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="link5"/>
+    <child link="link6"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.15" upper="3.14" effort="0" velocity="0"/>    
+  </joint>
+  <joint name="link6_to_link7" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="link7"/>
+  </joint>
+</robot>
